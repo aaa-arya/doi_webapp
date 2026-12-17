@@ -64,6 +64,7 @@ const DEMO_ROUTINE = [
 ];
 
 // ── DOM Elements ───────────────────────────────────────────────────────────
+const homeScreen = document.getElementById("homeScreen");
 const authScreen = document.getElementById("authScreen");
 const appShell = document.getElementById("appShell");
 const mobileNav = document.getElementById("mobileNav");
@@ -205,17 +206,26 @@ onAuthStateChanged(auth, (user) => {
         initTrackerForUser();
         initHabitTrackerForUser(user.uid);
     } else if (!isDemoMode) {
-        showAuth();
+        showHome();
     }
 });
 
+function showHome() {
+    homeScreen?.classList.remove("hidden");
+    authScreen.classList.add("hidden");
+    appShell.classList.add("hidden");
+    mobileNav.classList.add("hidden");
+}
+
 function showAuth() {
+    homeScreen?.classList.add("hidden");
     authScreen.classList.remove("hidden");
     appShell.classList.add("hidden");
     mobileNav.classList.add("hidden");
 }
 
 function enterApp(label) {
+    homeScreen?.classList.add("hidden");
     authScreen.classList.add("hidden");
     appShell.classList.remove("hidden");
     mobileNav.classList.remove("hidden");
@@ -1466,23 +1476,74 @@ async function declineFriendRequest(fromUid) {
 
 // 1. Dark Mode / Theme Switcher
 const btnThemeToggle = document.getElementById("btnThemeToggle");
+const btnHomeThemeToggle = document.getElementById("btnHomeThemeToggle");
+const SUN_ICON = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+const MOON_ICON = '<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.6 8.6 0 1 0 12 12Z"/>';
+
 function applyTheme(theme) {
-    if (theme === "dark") {
+    const isDark = theme === "dark";
+    if (isDark) {
         document.documentElement.dataset.theme = "dark";
-        btnThemeToggle.querySelector("span").textContent = "Light";
-        btnThemeToggle.querySelector("svg").innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
     } else {
         delete document.documentElement.dataset.theme;
-        btnThemeToggle.querySelector("span").textContent = "Dark";
-        btnThemeToggle.querySelector("svg").innerHTML = '<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.6 8.6 0 1 0 12 12Z"/>';
+    }
+    btnThemeToggle.querySelector("span").textContent = isDark ? "Light" : "Dark";
+    btnThemeToggle.querySelector("svg").innerHTML = isDark ? SUN_ICON : MOON_ICON;
+    if (btnHomeThemeToggle) {
+        btnHomeThemeToggle.querySelector("svg").innerHTML = isDark ? SUN_ICON : MOON_ICON;
     }
 }
 applyTheme(localStorage.getItem("doai_theme") || "light");
-btnThemeToggle.addEventListener("click", () => {
+function toggleTheme() {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     localStorage.setItem("doai_theme", next);
     applyTheme(next);
+}
+btnThemeToggle.addEventListener("click", toggleTheme);
+btnHomeThemeToggle?.addEventListener("click", toggleTheme);
+
+// ── Home Page Navigation, Showcase Tabs & Scroll Reveal ────────────────────
+["btnHomeNavWeb", "btnHomeContinueWeb", "btnHomeBottomWeb"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("click", () => {
+        showAuth();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 });
+document.getElementById("btnBackToHome")?.addEventListener("click", () => {
+    showHome();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.querySelectorAll("[data-preview]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+        const target = tab.dataset.preview;
+        document.querySelectorAll("[data-preview]").forEach((t) => {
+            const active = t.dataset.preview === target;
+            t.classList.toggle("active", active);
+            t.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll("[data-preview-panel]").forEach((panel) => {
+            panel.classList.toggle("active", panel.dataset.previewPanel === target);
+        });
+    });
+});
+
+if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.12 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+} else {
+    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+}
 
 // 2. Quick Add & Delete Task
 const addTaskModal = document.getElementById("addTaskModal");

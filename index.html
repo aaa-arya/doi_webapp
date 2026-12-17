@@ -12,9 +12,276 @@
 </head>
 <body>
 
+    <!-- Home / Landing Screen -->
+    <section id="homeScreen" class="home-screen">
+        <header class="home-nav">
+            <div class="home-nav-inner">
+                <a href="#homeTop" class="home-brand">
+                    <img class="brand-badge-sm" src="./logo-do-ai.png" alt="DoAI logo" />
+                    <span>DoAI</span>
+                </a>
+                <nav class="home-links" aria-label="Home navigation">
+                    <a href="#homeFeatures" class="home-link">Features</a>
+                    <a href="#homeWorkflow" class="home-link">How it works</a>
+                </nav>
+                <div class="home-nav-actions">
+                    <button id="btnHomeThemeToggle" type="button" class="btn btn-secondary home-icon-btn" aria-label="Toggle theme">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.6 8.6 0 1 0 12 12Z"/></svg>
+                    </button>
+                    <a class="btn btn-secondary home-nav-app" href="https://play.google.com/store/apps/details?id=com.arsu.doai" target="_blank" rel="noopener noreferrer">
+                        Android App
+                    </a>
+                    <button id="btnHomeNavWeb" type="button" class="btn btn-primary">
+                        Continue with Web
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main id="homeTop" class="home-main">
+            <!-- Hero -->
+            <section class="home-hero">
+                <div class="home-ambient" aria-hidden="true"></div>
+                <div class="home-pill reveal">
+                    <span class="home-pill-dot"></span>
+                    AI Daily Routine • Focus • Habits
+                </div>
+                <h1 class="home-title reveal">
+                    Plan your day, build habits,<br />and stay in flow.
+                </h1>
+                <p class="home-subtitle reveal">
+                    DoAI turns your daily goals into a structured schedule, tracks your habits and sleep, and keeps your routine synced across Web and Android.
+                </p>
+
+                <div class="home-cta-row reveal">
+                    <button id="btnHomeContinueWeb" type="button" class="btn btn-primary home-cta-primary">
+                        Continue with Web
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                    </button>
+                    <a class="btn btn-secondary home-cta-secondary" href="https://play.google.com/store/apps/details?id=com.arsu.doai" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                        Download Android App
+                    </a>
+                </div>
+
+                <!-- Interactive Product Showcase -->
+                <div class="home-showcase reveal">
+                    <div class="showcase-tabs" role="tablist" aria-label="DoAI feature previews">
+                        <button type="button" class="showcase-tab active" data-preview="plan" role="tab" aria-selected="true">Daily Plan</button>
+                        <button type="button" class="showcase-tab" data-preview="timer" role="tab" aria-selected="false">Focus Timer</button>
+                        <button type="button" class="showcase-tab" data-preview="habits" role="tab" aria-selected="false">Habit Grid</button>
+                        <button type="button" class="showcase-tab" data-preview="tracker" role="tab" aria-selected="false">Sleep &amp; Mood</button>
+                    </div>
+
+                    <div class="showcase-frame">
+                        <!-- Preview 1: Daily Plan -->
+                        <div class="showcase-panel active" data-preview-panel="plan">
+                            <div class="preview-plan-grid">
+                                <div class="preview-live-hero">
+                                    <span class="preview-tag">● LIVE TASK</span>
+                                    <h3>Deep Study Session</h3>
+                                    <p>09:00 – 10:30 • 1h 30m • High Priority</p>
+                                    <div class="preview-chip-row">
+                                        <span class="preview-chip light">▶ Start Focus</span>
+                                        <span class="preview-chip glass">✓ Complete</span>
+                                    </div>
+                                </div>
+                                <div class="preview-task-list">
+                                    <div class="preview-task done">
+                                        <span class="pt-check">✓</span>
+                                        <div><strong>Morning Hygiene</strong><small>06:00 – 06:30 • Health</small></div>
+                                        <span class="pt-badge">Done</span>
+                                    </div>
+                                    <div class="preview-task active">
+                                        <span class="pt-dot"></span>
+                                        <div><strong>Deep Study Session</strong><small>09:00 – 10:30 • Study</small></div>
+                                        <span class="pt-badge accent">Live</span>
+                                    </div>
+                                    <div class="preview-task">
+                                        <span class="pt-dot muted"></span>
+                                        <div><strong>Evening Gym &amp; Walk</strong><small>18:00 – 19:00 • Fitness</small></div>
+                                        <span class="pt-badge">Upcoming</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Preview 2: Focus Timer -->
+                        <div class="showcase-panel" data-preview-panel="timer">
+                            <div class="preview-timer-wrap">
+                                <div class="preview-ring">
+                                    <div class="preview-ring-inner">
+                                        <span class="preview-time">24:45</span>
+                                        <small>Deep Study Session</small>
+                                    </div>
+                                </div>
+                                <div class="preview-timer-info">
+                                    <span class="preview-eyebrow">Distraction-free countdown</span>
+                                    <h3>Stay on track with task-linked focus blocks</h3>
+                                    <p>Start a timer directly from any scheduled task and get browser notifications when your next routine block begins.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Preview 3: Habit Grid -->
+                        <div class="showcase-panel" data-preview-panel="habits">
+                            <div class="preview-habit-card">
+                                <div class="preview-habit-head">
+                                    <strong>Monthly Habit Spreadsheet</strong>
+                                    <span>Streak &amp; daily check-ins</span>
+                                </div>
+                                <div class="preview-habit-table">
+                                    <div class="ph-row ph-head"><span>Habit</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+                                    <div class="ph-row"><span>Wake up at 6 AM</span><span class="ph-ok">✓</span><span class="ph-ok">✓</span><span class="ph-miss">✕</span><span class="ph-ok">✓</span><span class="ph-ok">✓</span></div>
+                                    <div class="ph-row"><span>Read 30 Min</span><span class="ph-ok">✓</span><span class="ph-ok">✓</span><span class="ph-ok">✓</span><span class="ph-ok">✓</span><span class="ph-empty"></span></div>
+                                    <div class="ph-row"><span>Gym &amp; 10K Steps</span><span class="ph-miss">✕</span><span class="ph-ok">✓</span><span class="ph-ok">✓</span><span class="ph-ok">✓</span><span class="ph-empty"></span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Preview 4: Sleep & Mood -->
+                        <div class="showcase-panel" data-preview-panel="tracker">
+                            <div class="preview-wellness-grid">
+                                <div class="pw-card">
+                                    <span class="pw-label">Night Sleep</span>
+                                    <strong>7h 30m</strong>
+                                    <small>Consistent rest</small>
+                                </div>
+                                <div class="pw-card">
+                                    <span class="pw-label">Mood</span>
+                                    <strong>Focused</strong>
+                                    <small>Logged today</small>
+                                </div>
+                                <div class="pw-card">
+                                    <span class="pw-label">Energy Level</span>
+                                    <strong>8 / 10</strong>
+                                    <small>High readiness</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Grid -->
+            <section id="homeFeatures" class="home-section">
+                <div class="home-section-head reveal">
+                    <span class="home-section-kicker">Everything in one workspace</span>
+                    <h2>Built for daily execution, not clutter</h2>
+                    <p>Every tool in DoAI connects to your actual routine so planning and doing stay in one place.</p>
+                </div>
+
+                <div class="home-features-grid">
+                    <article class="home-feature-card reveal">
+                        <div class="hf-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-2-5.8L4 11l6-2.2L12 3Z"/></svg>
+                        </div>
+                        <h3>AI Routine Chat</h3>
+                        <p>Tell DoAI your wakeup time, fixed tasks, and goals to generate or adjust today's schedule in seconds.</p>
+                    </article>
+
+                    <article class="home-feature-card reveal">
+                        <div class="hf-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+                        </div>
+                        <h3>Smart Daily Plan</h3>
+                        <p>See your live active task, filter by category or priority, add custom tasks, and export your day as an `.ics` calendar.</p>
+                    </article>
+
+                    <article class="home-feature-card reveal">
+                        <div class="hf-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/></svg>
+                        </div>
+                        <h3>Focus Timer &amp; Reminders</h3>
+                        <p>Run a visual countdown ring for any task and get timely reminders so you never miss a scheduled block.</p>
+                    </article>
+
+                    <article class="home-feature-card reveal">
+                        <div class="hf-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        </div>
+                        <h3>Monthly Habit Grid</h3>
+                        <p>Track daily habits in a clean spreadsheet grid with completion marks, automatic missed-day markers, and streaks.</p>
+                    </article>
+
+                    <article class="home-feature-card reveal">
+                        <div class="hf-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+                        </div>
+                        <h3>Sleep &amp; Mood Tracker</h3>
+                        <p>Log night sleep, daytime naps, mood, and energy levels daily to understand how rest impacts your output.</p>
+                    </article>
+
+                    <article class="home-feature-card reveal">
+                        <div class="hf-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17"/><rect x="7" y="12" width="3" height="4" rx="1"/><rect x="13" y="8" width="3" height="8" rx="1"/><rect x="19" y="4" width="3" height="12" rx="1"/></svg>
+                        </div>
+                        <h3>Progress &amp; Accountability</h3>
+                        <p>Review daily completion rates, task-type breakdowns, and stay accountable with friends across Web and Android.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Simple 3-step Workflow -->
+            <section id="homeWorkflow" class="home-section">
+                <div class="home-section-head reveal">
+                    <span class="home-section-kicker">How it works</span>
+                    <h2>From morning plan to evening review</h2>
+                </div>
+                <div class="home-steps-grid">
+                    <div class="home-step-card reveal">
+                        <span class="step-num">01</span>
+                        <h3>Chat &amp; Schedule</h3>
+                        <p>Set your wakeup, sleep, and fixed tasks once or ask AI to plan today around your free time.</p>
+                    </div>
+                    <div class="home-step-card reveal">
+                        <span class="step-num">02</span>
+                        <h3>Focus &amp; Complete</h3>
+                        <p>Follow your live task hero, launch the Focus Timer, and check off blocks as you finish them.</p>
+                    </div>
+                    <div class="home-step-card reveal">
+                        <span class="step-num">03</span>
+                        <h3>Track &amp; Improve</h3>
+                        <p>Log your habits, sleep, and mood daily to build long-term consistency across all devices.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Closing Dual CTA -->
+            <section class="home-closing reveal">
+                <div class="home-closing-card">
+                    <h2>Ready to organize your day?</h2>
+                    <p>Start right here in your browser or install DoAI on Android — your account stays synced automatically.</p>
+                    <div class="home-cta-row">
+                        <button id="btnHomeBottomWeb" type="button" class="btn btn-primary home-cta-primary">
+                            Continue with Web
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                        </button>
+                        <a class="btn btn-secondary home-cta-secondary" href="https://play.google.com/store/apps/details?id=com.arsu.doai" target="_blank" rel="noopener noreferrer">
+                            Download Android App
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="home-footer">
+            <div class="home-footer-inner">
+                <div class="home-brand">
+                    <img class="brand-badge-sm" src="./logo-do-ai.png" alt="DoAI logo" />
+                    <span>DoAI</span>
+                </div>
+                <p class="home-footer-copy">AI Daily Routine, Focus Timer, Habits &amp; Wellness.</p>
+            </div>
+        </footer>
+    </section>
+
     <!-- Auth Screen -->
-    <section id="authScreen" class="auth-screen">
+    <section id="authScreen" class="auth-screen hidden">
         <div class="auth-card">
+            <button id="btnBackToHome" type="button" class="btn btn-ghost auth-back-btn">
+                ← Back to Home
+            </button>
             <img class="brand-badge" src="./logo-do-ai.png" alt="DoAI app logo" />
             <h1>Welcome to DoAI</h1>
             <p>Your AI daily routine planner across Desktop, Tablet &amp; Mobile.</p>
