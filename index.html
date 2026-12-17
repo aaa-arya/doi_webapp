@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DoAI — AI Daily Routine &amp; Focus</title>
+    <link rel="icon" type="image/png" href="./logo-do-ai.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <!-- Auth Screen -->
+    <section id="authScreen" class="auth-screen">
+        <div class="auth-card">
+            <img class="brand-badge" src="./logo-do-ai.png" alt="DoAI app logo" />
+            <h1>Welcome to DoAI</h1>
+            <p>Your AI daily routine planner across Desktop, Tablet &amp; Mobile.</p>
+
+            <button id="btnGoogleSignIn" type="button" class="btn btn-secondary auth-google">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.75 3.27-8.1Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.65l-3.57-2.77c-.99.66-2.25 1.06-3.71 1.06-2.86 0-5.28-1.93-6.15-4.53H2.16v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.85 14.11a6.6 6.6 0 0 1 0-4.22V7.05H2.16a11 11 0 0 0 0 9.9l3.69-2.84Z"/><path fill="#EA4335" d="M12 5.36c1.62 0 3.06.56 4.21 1.67l3.15-3.15C17.45 2.17 14.97 1 12 1a11 11 0 0 0-9.84 6.05l3.69 2.84C6.72 7.29 9.14 5.36 12 5.36Z"/></svg>
+                Continue with Google
+            </button>
+
+            <details class="email-login-details">
+                <summary>Use email for testing</summary>
+                <form id="emailLoginForm" class="auth-form">
+                    <input id="inputEmail" class="input" type="email" placeholder="Email address" autocomplete="username" required />
+                    <input id="inputPassword" class="input" type="password" placeholder="Password" autocomplete="current-password" required />
+                    <button type="submit" class="btn btn-primary">Sign In</button>
+                </form>
+            </details>
+
+            <button id="btnDemoMode" type="button" class="btn btn-ghost">
+                Preview Responsive Demo Mode →
+            </button>
+
+            <div id="authError" class="auth-error hidden"></div>
+        </div>
+    </section>
+
+    <!-- Main Responsive App Shell -->
+    <div id="appShell" class="app-shell hidden">
+        <!-- Desktop Sidebar / Tablet Rail -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img class="logo-dot" src="./logo-do-ai.png" alt="" />
+                <span>DoAI</span>
+            </div>
+
+            <nav class="nav-list">
+                <button class="nav-item active" data-tab="plan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="nav-label">Plan</span>
+                </button>
+                <button class="nav-item" data-tab="timer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/></svg><span class="nav-label">Focus Timer</span>
+                </button>
+                <button class="nav-item" data-tab="chat">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-2-5.8L4 11l6-2.2L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg><span class="nav-label">AI Chat</span>
+                </button>
+                <button class="nav-item" data-tab="progress">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17"/><rect x="7" y="12" width="3" height="4" rx="1"/><rect x="13" y="8" width="3" height="8" rx="1"/><rect x="19" y="4" width="3" height="12" rx="1"/></svg><span class="nav-label">Progress</span>
+                </button>
+                <button class="nav-item" data-tab="tracker">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg><span class="nav-label">Sleep &amp; Mood</span>
+                </button>
+                <button class="nav-item" data-tab="habits">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="nav-label">Habit Tracker</span>
+                </button>
+                <button class="nav-item" data-tab="friends">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"/></svg><span class="nav-label">Friends</span>
+                </button>
+                <button class="nav-item" data-tab="profile">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="nav-label">Profile</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span id="userEmailLabel" class="user-pill">User</span>
+                <button id="btnSignOut" type="button" class="btn btn-secondary" style="padding: 7px 10px; font-size: 12px;">
+                    Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <h2 id="pageTitle">Today's Plan</h2>
+                    <p id="pageSubtitle" class="subtitle">Loading schedule...</p>
+                </div>
+                <div class="header-actions">
+                    <span id="demoBadge" class="demo-badge hidden">Demo Mode</span>
+                    <button id="btnCmdPalette" type="button" class="btn btn-secondary" aria-label="Quick jump">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Quick Jump</span> <span class="kbd-hint">Ctrl+K</span>
+                    </button>
+                    <button id="btnThemeToggle" type="button" class="btn btn-secondary" aria-label="Toggle theme">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.6 8.6 0 1 0 12 12Z"/></svg><span>Dark</span>
+                    </button>
+                    <button id="btnHeaderProfile" type="button" class="btn btn-secondary" aria-label="Open profile">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- TAB 1: PLAN -->
+            <section id="tab-plan" class="tab-view">
+                <div class="plan-toolbar">
+                    <label class="plan-search-wrap" for="planSearch">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+                        <input id="planSearch" class="input" type="search" placeholder="Find a task…" autocomplete="off" />
+                    </label>
+                    <select id="planCategoryFilter" class="input plan-category-filter" aria-label="Filter tasks by category">
+                        <option value="all">All categories</option>
+                    </select>
+                    <button id="btnOpenAddTask" type="button" class="btn btn-primary" style="padding: 9px 14px; font-size: 13px;">
+                        + Add Task
+                    </button>
+                    <button id="btnExportIcs" type="button" class="btn btn-secondary" style="padding: 9px 14px; font-size: 13px;">
+                        📅 Export Calendar (.ics)
+                    </button>
+                </div>
+                <div class="plan-grid">
+                    <div>
+                        <!-- Live Task Hero -->
+                        <div id="liveTaskCard" class="card live-card">
+                            <div class="live-pill">● LIVE TASK</div>
+                            <h3 id="liveTaskTitle">No active task right now</h3>
+                            <p id="liveTaskMeta" class="live-meta">Check your upcoming schedule below</p>
+                            <div class="live-actions">
+                                <button id="btnLiveStartTimer" type="button" class="btn btn-white hidden">
+                                    ▶ Start Focus
+                                </button>
+                                <button id="btnLiveComplete" type="button" class="btn btn-secondary hidden">
+                                    ✓ Mark Complete
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pending Tasks -->
+                        <div class="card">
+                            <div class="section-header">
+                                <h3>Pending Earlier</h3>
+                                <span id="pendingCount" class="count-pill">0</span>
+                            </div>
+                            <div id="pendingList" class="task-list"></div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <!-- Upcoming Tasks -->
+                        <div class="card">
+                            <div class="section-header">
+                                <h3>Upcoming Tasks</h3>
+                                <span id="upcomingCount" class="count-pill">0</span>
+                            </div>
+                            <div id="upcomingList" class="task-list"></div>
+                        </div>
+
+                        <!-- Completed Tasks -->
+                        <div class="card">
+                            <div class="section-header">
+                                <h3>Completed</h3>
+                                <span id="completedCount" class="count-pill">0</span>
+                            </div>
+                            <div id="completedList" class="task-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: FOCUS TIMER (Phase 2) -->
+            <section id="tab-timer" class="tab-view hidden">
+                <div class="timer-grid">
+                    <div class="card timer-card">
+                        <div id="timerTaskPill" class="timer-task-pill">Free Focus Session</div>
+
+                        <div class="timer-ring-wrap">
+                            <svg class="timer-svg" viewBox="0 0 220 220">
+                                <circle class="timer-ring-bg" cx="110" cy="110" r="96"></circle>
+                                <circle id="timerRingProgress" class="timer-ring-progress" cx="110" cy="110" r="96"></circle>
+                            </svg>
+                            <div class="timer-center">
+                                <div id="timerDigits" class="timer-digits">30:00</div>
+                                <div id="timerStatus" class="timer-status">Ready</div>
+                            </div>
+                        </div>
+
+                        <div class="preset-row">
+                            <button type="button" class="chip-btn" data-adjust="-5">-5m</button>
+                            <button type="button" class="chip-btn" data-preset="25">25m</button>
+                            <button type="button" class="chip-btn" data-preset="45">45m</button>
+                            <button type="button" class="chip-btn" data-preset="60">60m</button>
+                            <button type="button" class="chip-btn" data-adjust="5">+5m</button>
+                        </div>
+
+                        <div class="timer-controls">
+                            <button id="btnTimerToggle" type="button" class="btn btn-primary">▶ Start</button>
+                            <button id="btnTimerReset" type="button" class="btn btn-secondary">Reset</button>
+                            <button id="btnTimerFinish" type="button" class="btn btn-secondary hidden">✓ Finish Task</button>
+                        </div>
+                    </div>
+
+                    <div class="card reminder-card">
+                        <h3>Browser Task Reminders</h3>
+                        <p class="reminder-desc">
+                            Get a desktop/mobile browser notification and audio chime right when any scheduled task starts or your focus timer completes.
+                        </p>
+
+                        <div class="reminder-status-row">
+                            <span>Notification Status</span>
+                            <span id="notifStatusBadge">Checking...</span>
+                        </div>
+
+                        <button id="btnEnableReminders" type="button" class="btn btn-primary" style="width: 100%; margin-bottom: 10px;">
+                            Enable Browser Reminders
+                        </button>
+                        <button id="btnTestChime" type="button" class="btn btn-secondary" style="width: 100%; margin-bottom: 18px;">
+                            Test Sound &amp; Notification
+                        </button>
+
+                        <div style="border-top: 1px solid var(--border); padding-top: 16px;">
+                            <h3>Ambient Focus Soundscape</h3>
+                            <p class="reminder-desc" style="margin-bottom: 10px;">
+                                Synthesized offline noise &amp; focus tones to mask distractions.
+                            </p>
+                            <div class="soundscape-row">
+                                <button type="button" class="sound-chip active" data-sound="off">Off</button>
+                                <button type="button" class="sound-chip" data-sound="brown">Brown Noise</button>
+                                <button type="button" class="sound-chip" data-sound="rain">Soft Rain</button>
+                                <button type="button" class="sound-chip" data-sound="gamma">40Hz Focus</button>
+                            </div>
+                            <div class="volume-row">
+                                <span>Volume</span>
+                                <input id="soundVolume" type="range" min="0" max="100" value="35" />
+                            </div>
+                            <label style="display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13px; font-weight: 600; cursor: pointer;">
+                                <input id="chkAutoBreak" type="checkbox" class="task-check" style="width: 18px; height: 18px;" />
+                                <span>Auto-start 5m Break after timer finishes</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: AI ROUTINE CHAT (Phase 3) -->
+            <section id="tab-chat" class="tab-view hidden card chat-shell">
+                <div class="chat-topbar">
+                    <div class="chat-topbar-left">
+                        <div class="chat-ai-avatar">✦</div>
+                        <div>
+                            <div class="chat-topbar-title">Daily Routine AI</div>
+                            <div id="chatDateSubtitle" class="chat-topbar-sub">Today</div>
+                        </div>
+                    </div>
+                    <button id="btnToggleChatDrawer" type="button" class="btn btn-secondary" style="padding: 8px 12px; font-size: 12.5px;">
+                        ☰ History
+                    </button>
+                </div>
+
+                <div class="chat-body-wrap">
+                    <div class="chat-main-col">
+                        <div id="chatFeed" class="chat-feed">
+                            <div id="chatEmptyState" class="chat-empty">
+                                <h4>Plan or adjust your routine</h4>
+                                <p>Ask DoAI to build your schedule, add study blocks, or optimize your day.</p>
+                                <div class="chat-chips">
+                                    <button type="button" class="chip-btn" data-chat-chip="Help me plan my daily routine">Plan my day</button>
+                                    <button type="button" class="chip-btn" data-chat-chip="Set up my morning routine schedule">Morning routine</button>
+                                    <button type="button" class="chip-btn" data-chat-chip="Add a 2-hour study block with a break">2hr study block</button>
+                                    <button type="button" class="chip-btn" data-chat-chip="Optimize my evening routine and sleep time">Evening &amp; sleep</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="chatTypingIndicator" class="chat-typing hidden">DoAI is thinking...</div>
+
+                        <form id="chatForm" class="chat-input-bar">
+                            <input id="chatInput" class="input" type="text" placeholder="Ask DoAI to plan or adjust..." autocomplete="off" />
+                            <button id="btnSendChat" type="submit" class="btn btn-primary">Send</button>
+                        </form>
+                    </div>
+
+                    <!-- Sliding Chat History Drawer -->
+                    <div id="chatDrawerBackdrop" class="chat-drawer-backdrop"></div>
+                    <aside id="chatDrawer" class="chat-drawer">
+                        <div class="chat-drawer-header">
+                            <h4>Chat History</h4>
+                            <button id="btnChatDrawerToday" type="button" class="btn btn-primary" style="padding: 6px 12px; font-size: 12px;">
+                                Today
+                            </button>
+                        </div>
+
+                        <div class="chat-date-picker-wrap">
+                            <input id="chatDatePicker" class="input" type="date" style="padding: 8px 10px; font-size: 13px;" />
+                        </div>
+
+                        <div class="chat-drawer-section">PREVIOUS CHATS</div>
+                        <div id="chatHistoryList" class="chat-history-list">
+                            <p class="empty-state">Open drawer to load history...</p>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- TAB 4: PROGRESS (Phase 4) -->
+            <section id="tab-progress" class="tab-view hidden">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Today's Completion</div>
+                        <div id="statCompletionPct" class="stat-value">0%</div>
+                        <div class="progress-bar-track">
+                            <div id="statCompletionBar" class="progress-bar-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Tasks Completed</div>
+                        <div id="statTasksCount" class="stat-value">0 / 0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Planned Focus Time</div>
+                        <div id="statPlannedTime" class="stat-value">0m</div>
+                    </div>
+                </div>
+
+                <div class="two-col-grid">
+                    <div class="card">
+                        <div class="section-header">
+                            <h3>Last 7 Days Consistency</h3>
+                        </div>
+                        <div id="weeklyBars" class="weekly-bars"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="section-header">
+                            <h3>By Category</h3>
+                        </div>
+                        <div id="categoryBreakdown" class="task-list"></div>
+                    </div>
+                </div>
+
+                <!-- Sleep, Mood & Energy Preview Card -->
+                <div id="progressSleepMoodCard" class="card" style="margin-top: 18px; cursor: pointer;">
+                    <div class="section-header">
+                        <div>
+                            <h3>Sleep, Mood &amp; Energy</h3>
+                            <p id="progSleepBreakdown" class="person-sub" style="margin-top: 2px;">Click to log today's sleep &amp; mood</p>
+                        </div>
+                        <span class="count-pill">Open Tracker →</span>
+                    </div>
+                    <div class="wellness-preview-grid">
+                        <div class="wellness-tile">
+                            <div class="wellness-tile-label">Sleep</div>
+                            <div id="progSleepVal" class="wellness-tile-val">—</div>
+                        </div>
+                        <div class="wellness-tile">
+                            <div class="wellness-tile-label">Mood</div>
+                            <div id="progMoodVal" class="wellness-tile-val">—</div>
+                        </div>
+                        <div class="wellness-tile">
+                            <div class="wellness-tile-label">Energy</div>
+                            <div id="progEnergyVal" class="wellness-tile-val">—</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: SLEEP & MOOD TRACKER -->
+            <section id="tab-tracker" class="tab-view hidden">
+                <div class="two-col-grid">
+                    <div class="card">
+                        <div class="section-header">
+                            <h3>Log Sleep, Mood &amp; Energy</h3>
+                            <input id="trackerDatePicker" class="input" type="date" style="width: auto; padding: 6px 10px; font-size: 12.5px;" />
+                        </div>
+
+                        <form id="trackerForm" style="display: flex; flex-direction: column; gap: 16px;">
+                            <div>
+                                <div class="section-header" style="margin-bottom: 8px;">
+                                    <span style="font-size: 13.5px; font-weight: 700;">Night Sleep</span>
+                                    <span id="trackerTotalSleepBadge" class="count-pill">Total: 0h 0m</span>
+                                </div>
+                                <div class="sleep-input-row">
+                                    <input id="webNightHours" class="input" type="number" min="0" max="24" placeholder="0" />
+                                    <span class="sleep-unit">hrs</span>
+                                    <input id="webNightMinutes" class="input" type="number" min="0" max="59" placeholder="0" />
+                                    <span class="sleep-unit">min</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div style="font-size: 13.5px; font-weight: 700; margin-bottom: 8px;">Day Sleep / Nap</div>
+                                <div class="sleep-input-row">
+                                    <input id="webDayHours" class="input" type="number" min="0" max="24" placeholder="0" />
+                                    <span class="sleep-unit">hrs</span>
+                                    <input id="webDayMinutes" class="input" type="number" min="0" max="59" placeholder="0" />
+                                    <span class="sleep-unit">min</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div style="font-size: 13.5px; font-weight: 700; margin-bottom: 8px;">Mood</div>
+                                <div class="mood-grid">
+                                    <button type="button" class="mood-chip" data-mood="great">😄<br />Great</button>
+                                    <button type="button" class="mood-chip active" data-mood="good">🙂<br />Good</button>
+                                    <button type="button" class="mood-chip" data-mood="okay">😐<br />Okay</button>
+                                    <button type="button" class="mood-chip" data-mood="low">😔<br />Low</button>
+                                    <button type="button" class="mood-chip" data-mood="stressed">😫<br />Stress</button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="section-header" style="margin-bottom: 4px;">
+                                    <span style="font-size: 13.5px; font-weight: 700;">Energy Level</span>
+                                    <span id="webEnergyVal" class="count-pill">7 / 10</span>
+                                </div>
+                                <div class="tracker-energy-row">
+                                    <span class="person-sub">1</span>
+                                    <input id="webEnergySlider" type="range" min="1" max="10" value="7" />
+                                    <span class="person-sub">10</span>
+                                </div>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="webTrackerNote">Daily Reflection (Optional)</label>
+                                <input id="webTrackerNote" class="input" type="text" placeholder="How did you sleep or feel today?" />
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Save Log</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="section-header">
+                            <h3>Recent Sleep &amp; Mood Logs</h3>
+                        </div>
+                        <div id="webTrackerRecentList" class="task-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: MONTHLY HABIT TRACKER (Firebase + routineInfo + sleepMoodLogs) -->
+            <section id="tab-habits" class="tab-view hidden">
+                <div id="habitTrackerRoot"></div>
+            </section>
+
+            <!-- TAB 7: FRIENDS (Phase 4) -->
+            <section id="tab-friends" class="tab-view hidden">
+                <div class="two-col-grid">
+                    <div class="card">
+                        <div class="section-header">
+                            <h3>Add Friend</h3>
+                        </div>
+                        <form id="addFriendForm" class="friend-add-form">
+                            <input id="inputFriendId" class="input" type="text" placeholder="Enter @userId" />
+                            <button type="submit" class="btn btn-primary">Send</button>
+                        </form>
+
+                        <div class="section-header" style="margin-top: 10px;">
+                            <h3>Incoming Requests</h3>
+                            <span id="requestsCount" class="count-pill">0</span>
+                        </div>
+                        <div id="friendRequestsList" class="task-list"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="section-header">
+                            <h3>Your Friends</h3>
+                            <span id="friendsCount" class="count-pill">0</span>
+                        </div>
+                        <div id="friendsList" class="task-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: PROFILE SETTINGS (Phase 4) -->
+            <section id="tab-profile" class="tab-view hidden">
+                <div class="card" style="max-width: 640px;">
+                    <div class="section-header">
+                        <h3>Profile &amp; Routine Schedule</h3>
+                        <span id="profileUserIdBadge" class="count-pill">@user</span>
+                    </div>
+
+                    <form id="profileForm" class="profile-form">
+                        <div class="field-group" style="grid-column: 1 / -1;">
+                            <label for="profName">Display Name</label>
+                            <input id="profName" class="input" type="text" placeholder="Your name" />
+                        </div>
+                        <div class="field-group">
+                            <label for="profWakeup">Wake-up Time</label>
+                            <input id="profWakeup" class="input" type="time" />
+                        </div>
+                        <div class="field-group">
+                            <label for="profSleep">Sleep Time</label>
+                            <input id="profSleep" class="input" type="time" />
+                        </div>
+                        <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px;">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav id="mobileNav" class="mobile-nav hidden">
+        <button class="mobile-nav-btn active" data-tab="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Plan</span></button>
+        <button class="mobile-nav-btn" data-tab="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/></svg><span>Timer</span></button>
+        <button class="mobile-nav-btn" data-tab="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-2-5.8L4 11l6-2.2L12 3Z"/></svg><span>AI</span></button>
+        <button class="mobile-nav-btn" data-tab="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17"/><rect x="7" y="12" width="3" height="4" rx="1"/><rect x="13" y="8" width="3" height="8" rx="1"/><rect x="19" y="4" width="3" height="12" rx="1"/></svg><span>Progress</span></button>
+        <button class="mobile-nav-btn" data-tab="tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg><span>Tracker</span></button>
+        <button class="mobile-nav-btn" data-tab="habits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Habits</span></button>
+        <button class="mobile-nav-btn" data-tab="friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"/></svg><span>Friends</span></button>
+    </nav>
+
+    <!-- Command Palette Modal (Ctrl+K) -->
+    <div id="cmdModal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <input id="cmdInput" class="input" type="text" placeholder="Type a command or search today's tasks..." autocomplete="off" />
+            <div id="cmdList" class="cmd-list"></div>
+        </div>
+    </div>
+
+    <!-- Quick Add Task Modal -->
+    <div id="addTaskModal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="section-header" style="margin-bottom: 14px;">
+                <h3>Add Task to Today's Plan</h3>
+                <button id="btnCloseAddTask" type="button" class="btn btn-ghost">✕</button>
+            </div>
+            <form id="addTaskForm" class="profile-form">
+                <div class="field-group" style="grid-column: 1 / -1;">
+                    <label for="newTaskTitle">Task Name</label>
+                    <input id="newTaskTitle" class="input" type="text" placeholder="e.g. System Design Practice" required />
+                </div>
+                <div class="field-group">
+                    <label for="newTaskStart">Start Time</label>
+                    <input id="newTaskStart" class="input" type="time" required />
+                </div>
+                <div class="field-group">
+                    <label for="newTaskEnd">End Time</label>
+                    <input id="newTaskEnd" class="input" type="time" required />
+                </div>
+                <div class="field-group">
+                    <label for="newTaskCategory">Category</label>
+                    <input id="newTaskCategory" class="input" type="text" placeholder="Study / Work / Health" value="Study" />
+                </div>
+                <div class="field-group">
+                    <label for="newTaskPriority">Priority</label>
+                    <select id="newTaskPriority" class="input">
+                        <option value="high">High</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+                <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px;">
+                    <button type="button" id="btnCancelAddTask" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Daily Sleep & Mood Prompt Modal -->
+    <div id="trackerPromptModal" class="modal-backdrop hidden">
+        <div class="modal-card" style="max-width: 400px;">
+            <div class="section-header" style="margin-bottom: 8px;">
+                <h3>Log Today's Sleep &amp; Mood</h3>
+                <button id="btnCloseTrackerPrompt" type="button" class="btn btn-ghost">✕</button>
+            </div>
+            <p class="person-sub" style="font-size: 13.5px; line-height: 1.5; margin-bottom: 18px;">
+                You haven't logged today's sleep, mood, and energy yet. Would you like to log it now?
+            </p>
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button id="btnSkipTrackerPrompt" type="button" class="btn btn-secondary">Skip</button>
+                <button id="btnGoTrackerPrompt" type="button" class="btn btn-primary">Log Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="webToast" class="web-toast hidden"></div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

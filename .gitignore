@@ -1,0 +1,5 @@
+.env
+.env.local
+firebase-config.js
+.DS_Store
+node_modules/
