@@ -581,43 +581,103 @@
                 </div>
             </section>
 
-            <!-- TAB 4: PROGRESS (Phase 4) -->
+            <!-- TAB 4: PROGRESS (Phase 4 + Android Parity) -->
             <section id="tab-progress" class="tab-view hidden">
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-label">Today's Completion</div>
-                        <div id="statCompletionPct" class="stat-value">0%</div>
-                        <div class="progress-bar-track">
-                            <div id="statCompletionBar" class="progress-bar-fill" style="width: 0%;"></div>
+                <!-- 7-Day Date Selector Strip -->
+                <div id="progressDateStrip" class="progress-date-strip" role="tablist" aria-label="Select day for progress"></div>
+
+                <!-- Hero Card (matching fragment_progress.xml cardTodayHero) -->
+                <div class="card progress-hero-card">
+                    <div class="progress-hero-head">
+                        <div>
+                            <div class="progress-hero-kicker">Daily Progress</div>
+                            <h3 id="statTasksCount" class="progress-hero-sub">0 / 0 tasks done</h3>
                         </div>
+                        <span id="progHeroBadge" class="progress-hero-badge">Today</span>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Tasks Completed</div>
-                        <div id="statTasksCount" class="stat-value">0 / 0</div>
+
+                    <div class="progress-hero-pct-row">
+                        <span id="statCompletionPct" class="progress-hero-pct">0%</span>
+                        <span class="progress-hero-pct-label">completed</span>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Planned Focus Time</div>
-                        <div id="statPlannedTime" class="stat-value">0m</div>
+
+                    <div class="progress-hero-track">
+                        <div id="statCompletionBar" class="progress-hero-fill" style="width: 0%;"></div>
+                    </div>
+
+                    <div class="progress-hero-metrics">
+                        <div class="ph-metric">
+                            <span class="ph-metric-label">Streak</span>
+                            <strong id="statStreakVal">0d</strong>
+                        </div>
+                        <div class="ph-metric-divider"></div>
+                        <div class="ph-metric">
+                            <span class="ph-metric-label">Focus Time</span>
+                            <strong id="statPlannedTime">0m</strong>
+                        </div>
+                        <div class="ph-metric-divider"></div>
+                        <div class="ph-metric">
+                            <span class="ph-metric-label">Best Day</span>
+                            <strong id="statBestDayShort">—</strong>
+                        </div>
                     </div>
                 </div>
 
+                <!-- Weekly Overview: 3 Mini Stat Cards (Remain %, Completed %, Habits %) -->
+                <div class="progress-section-label">Overview</div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Remaining</div>
+                        <div id="statRemainPct" class="stat-value">100%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Completed</div>
+                        <div id="statCompletedMiniPct" class="stat-value">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Habits</div>
+                        <div id="statHabitsPct" class="stat-value">0%</div>
+                    </div>
+                </div>
+
+                <!-- Weekly Bar Chart + Task Type Progress (Donut + Bars) -->
                 <div class="two-col-grid">
                     <div class="card">
                         <div class="section-header">
-                            <h3>Last 7 Days Consistency</h3>
+                            <div>
+                                <h3>Weekly Consistency</h3>
+                                <p class="person-sub">Last 7 days completion</p>
+                            </div>
+                            <span id="progWeeklyAvgBadge" class="count-pill">Avg: 0%</span>
                         </div>
                         <div id="weeklyBars" class="weekly-bars"></div>
                     </div>
 
                     <div class="card">
                         <div class="section-header">
-                            <h3>By Category</h3>
+                            <div>
+                                <h3>Task Type Progress</h3>
+                                <p class="person-sub">By routine category</p>
+                            </div>
+                            <span id="progCatCountBadge" class="count-pill">0 types</span>
                         </div>
-                        <div id="categoryBreakdown" class="task-list"></div>
+                        <div class="task-type-body">
+                            <div class="donut-wrap">
+                                <svg class="donut-svg" viewBox="0 0 120 120" aria-hidden="true">
+                                    <circle class="donut-track" cx="60" cy="60" r="48" />
+                                    <circle id="progDonutArc" class="donut-arc" cx="60" cy="60" r="48" />
+                                </svg>
+                                <div class="donut-center">
+                                    <strong id="progDonutPct">0%</strong>
+                                    <small>Done</small>
+                                </div>
+                            </div>
+                            <div id="categoryBreakdown" class="cat-progress-list"></div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Sleep, Mood & Energy Preview Card -->
+                <!-- Sleep, Mood & Energy Preview Card + 7-Day Trend Chart -->
                 <div id="progressSleepMoodCard" class="card" style="margin-top: 18px; cursor: pointer;">
                     <div class="section-header">
                         <div>
@@ -626,6 +686,9 @@
                         </div>
                         <span class="count-pill">Open Tracker →</span>
                     </div>
+
+                    <div id="progWellnessWeekChart" class="wellness-week-chart"></div>
+
                     <div class="wellness-preview-grid">
                         <div class="wellness-tile">
                             <div class="wellness-tile-label">Sleep</div>
@@ -640,6 +703,18 @@
                             <div id="progEnergyVal" class="wellness-tile-val">—</div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Best Day / Top Performer Card -->
+                <div class="card progress-best-card" style="margin-top: 18px;">
+                    <div class="progress-best-left">
+                        <div class="progress-best-icon">★</div>
+                        <div>
+                            <h3 id="progBestDayTitle">Best Day: —</h3>
+                            <p id="progBestDaySubtitle" class="person-sub">Complete tasks to build your 7-day peak</p>
+                        </div>
+                    </div>
+                    <span id="progBestDayChip" class="count-pill">Top Day</span>
                 </div>
             </section>
 

@@ -2736,3 +2736,405 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
         padding: 16px;
     }
 }
+
+/* ── Progress Tab Parity (Date Strip, Hero, Donut, Wellness Trend) ───────── */
+.progress-date-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+    scrollbar-width: none;
+}
+
+.progress-date-strip::-webkit-scrollbar {
+    display: none;
+}
+
+.progress-date-pill {
+    flex: 1 0 64px;
+    min-width: 64px;
+    padding: 12px 8px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    font: inherit;
+    transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.progress-date-pill:hover {
+    transform: translateY(-2px);
+    border-color: var(--brand);
+}
+
+.progress-date-pill .pdp-num {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.progress-date-pill .pdp-day {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.progress-date-pill .pdp-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    margin-top: 2px;
+}
+
+.progress-date-pill.has-data .pdp-dot {
+    background: var(--brand);
+}
+
+.progress-date-pill.active {
+    background: #111111;
+    color: #ffffff;
+    border-color: #111111;
+}
+
+.progress-date-pill.active .pdp-day {
+    color: #c2c2be;
+}
+
+.progress-date-pill.active .pdp-dot {
+    background: var(--brand);
+}
+
+.progress-hero-card {
+    background: #111111;
+    color: #ffffff;
+    border: 1px solid #1f1f1d;
+    padding: 24px;
+    margin-bottom: 18px;
+}
+
+.progress-hero-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.progress-hero-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--brand);
+}
+
+.progress-hero-sub {
+    margin: 4px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #e4e4e0;
+}
+
+.progress-hero-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(182, 228, 85, 0.16);
+    color: var(--brand);
+    border: 1px solid rgba(182, 228, 85, 0.35);
+}
+
+.progress-hero-pct-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 18px 0 12px;
+}
+
+.progress-hero-pct {
+    font-size: clamp(38px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+.progress-hero-pct-label {
+    font-size: 14px;
+    color: #a9a9a5;
+}
+
+.progress-hero-track {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+.progress-hero-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--brand);
+    transition: width 0.35s ease;
+}
+
+.progress-hero-metrics {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ph-metric {
+    flex: 1;
+    text-align: center;
+}
+
+.ph-metric-label {
+    display: block;
+    font-size: 12px;
+    color: #a9a9a5;
+    margin-bottom: 4px;
+}
+
+.ph-metric strong {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.ph-metric-divider {
+    width: 1px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.progress-section-label {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 4px 0 10px;
+}
+
+.week-bar-fill.is-selected {
+    background: var(--brand);
+}
+
+.week-pct-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+
+/* Task Type Progress Donut + Category Bars */
+.task-type-body {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.donut-wrap {
+    position: relative;
+    width: 124px;
+    height: 124px;
+    flex: 0 0 auto;
+    margin: 0 auto;
+}
+
+.donut-svg {
+    width: 124px;
+    height: 124px;
+    transform: rotate(-90deg);
+}
+
+.donut-track {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 12;
+}
+
+.donut-arc {
+    fill: none;
+    stroke: var(--brand);
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-dasharray: 301.59;
+    stroke-dashoffset: 301.59;
+    transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.donut-center strong {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.donut-center small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.cat-progress-list {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cat-progress-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.cat-progress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.cat-progress-top strong {
+    font-weight: 600;
+}
+
+.cat-progress-top span {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.cat-progress-track {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.cat-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--ink);
+    transition: width 0.35s ease;
+}
+
+[data-theme="dark"] .cat-progress-fill {
+    background: var(--brand);
+}
+
+/* 7-Day Sleep & Mood Trend Chart */
+.wellness-week-chart {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin: 8px 0 16px;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+}
+
+.ww-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.ww-bar-wrap {
+    width: 100%;
+    max-width: 24px;
+    height: 66px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.ww-bar {
+    width: 100%;
+    border-radius: 6px;
+    background: var(--ink);
+    transition: height 0.35s ease;
+}
+
+.ww-col.is-selected .ww-bar {
+    background: var(--brand);
+}
+
+.ww-hours {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.ww-mood {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.ww-day {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+/* Top Performer / Best Day Card */
+.progress-best-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.progress-best-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.progress-best-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--brand-soft);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+[data-theme="dark"] .progress-best-icon {
+    color: var(--brand);
+}
+
+.progress-best-card h3 {
+    margin: 0 0 2px;
+    font-size: 16px;
+}

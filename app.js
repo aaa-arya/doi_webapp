@@ -1142,15 +1142,137 @@ let myProfile = { name: "", userId: "", wakeup: "06:00 AM", sleep: "10:30 PM" };
 let friendsUnsub = null;
 let requestsUnsub = null;
 
+let selectedProgressDateKey = "";
+
+function getMoodEmojiShort(mood) {
+    const m = String(mood || "").toLowerCase();
+    if (m.includes("great") || m.includes("happy") || m.includes("amazing")) return "😄";
+    if (m.includes("focus") || m.includes("good") || m.includes("calm")) return "🙂";
+    if (m.includes("ok") || m.includes("neutral")) return "😐";
+    if (m.includes("tired") || m.includes("low")) return "😴";
+    if (m.includes("stress") || m.includes("bad") || m.includes("sad")) return "😔";
+    return "•";
+}
+
+function getHabitPctForDate(dateObj) {
+    const habits = htState?.habits || [];
+    if (habits.length === 0) return 0;
+    const checks = htGetChecks(dateObj.getFullYear(), dateObj.getMonth());
+    const dayNum = dateObj.getDate();
+    let done = 0;
+    for (let i = 0; i < habits.length; i++) {
+        if (checks[`${i}_${dayNum}`] === 1) done++;
+    }
+    return Math.round((done * 100) / habits.length);
+}
+
 async function renderProgressView() {
-    const total = todayRoutine.length;
-    const completed = todayRoutine.filter(t => t && t.isCompleted).length;
+    const todayKey = getTodayKey();
+    if (!selectedProgressDateKey) selectedProgressDateKey = todayKey;
+
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        days.push({
+            date: d,
+            key: dateToKey(d),
+            dayNum: String(d.getDate()),
+            label: d.toLocaleDateString(undefined, { weekday: "short" }),
+            isToday: dateToKey(d) === todayKey
+        });
+    }
+
+    if (!days.some(d => d.key === selectedProgressDateKey)) {
+        selectedProgressDateKey = todayKey;
+    }
+
+    // Load 7-day routine + sleep/mood logs
+    const routinesByKey = { [todayKey]: todayRoutine };
+    const wellnessByKey = {};
+
+    if (isDemoMode) {
+        const demoPcts = [80, 65, 90, 50, 75, 85];
+        days.slice(0, 6).forEach((day, idx) => {
+            const p = demoPcts[idx];
+            const total = 6;
+            const done = Math.round((p * total) / 100);
+            routinesByKey[day.key] = Array.from({ length: total }, (_, k) => ({
+                task: `Task ${k + 1}`,
+                start: `${String(7 + k * 2).padStart(2, "0")}:00`,
+                end: `${String(8 + k * 2).padStart(2, "0")}:00`,
+                category: ["Study", "Workout", "Habit", "Personal"][k % 4],
+                isCompleted: k < done
+            }));
+            wellnessByKey[day.key] = demoTrackerLogs[day.key] || {
+                totalSleepMinutes: 390 + (idx % 3) * 45,
+                nightSleepMinutes: 375 + (idx % 3) * 45,
+                daySleepMinutes: 15,
+                mood: ["Focused", "Good", "Great", "Tired", "Calm", "Focused"][idx],
+                energyLevel: [7, 8, 9, 5, 7, 8][idx]
+            };
+        });
+        if (demoTrackerLogs[todayKey]) wellnessByKey[todayKey] = demoTrackerLogs[todayKey];
+    } else if (currentUser) {
+        const [routineSnaps, wellnessSnaps] = await Promise.all([
+            Promise.all(days.map(day => (
+                day.key === todayKey
+                    ? Promise.resolve(null)
+                    : getDoc(doc(db, "users", currentUser.uid, "routine", day.key)).catch(() => null)
+            ))),
+            Promise.all(days.map(day => (
+                getDoc(doc(db, "users", currentUser.uid, "sleepMoodLogs", day.key)).catch(() => null)
+            )))
+        ]);
+
+        days.forEach((day, idx) => {
+            if (day.key !== todayKey) {
+                const snap = routineSnaps[idx];
+                routinesByKey[day.key] = snap && snap.exists() ? (snap.data()?.routine || []) : [];
+            }
+            const wSnap = wellnessSnaps[idx];
+            if (wSnap && wSnap.exists()) wellnessByKey[day.key] = wSnap.data();
+        });
+    }
+
+    const dayPcts = days.map(day => {
+        const list = routinesByKey[day.key] || [];
+        const done = list.filter(x => x && x.isCompleted).length;
+        return list.length > 0 ? Math.round((done * 100) / list.length) : 0;
+    });
+
+    // Render 7-Day Date Selector Strip
+    const dateStrip = document.getElementById("progressDateStrip");
+    if (dateStrip) {
+        dateStrip.innerHTML = "";
+        days.forEach((day, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `progress-date-pill${day.key === selectedProgressDateKey ? " active" : ""}${dayPcts[idx] > 0 ? " has-data" : ""}`;
+            btn.innerHTML = `
+                <span class="pdp-num">${escapeHtml(day.dayNum)}</span>
+                <span class="pdp-day">${escapeHtml(day.label)}</span>
+                <span class="pdp-dot"></span>
+            `;
+            btn.addEventListener("click", () => {
+                selectedProgressDateKey = day.key;
+                renderProgressView();
+            });
+            dateStrip.appendChild(btn);
+        });
+    }
+
+    const selectedIdx = days.findIndex(d => d.key === selectedProgressDateKey);
+    const selectedDay = days[selectedIdx] || days[6];
+    const selectedRoutine = routinesByKey[selectedDay.key] || [];
+
+    const total = selectedRoutine.length;
+    const completed = selectedRoutine.filter(t => t && t.isCompleted).length;
     const pct = total > 0 ? Math.round((completed * 100) / total) : 0;
 
     let totalMinutes = 0;
     const categoryStats = {};
-
-    todayRoutine.forEach(t => {
+    selectedRoutine.forEach(t => {
         if (!t) return;
         const s = parseMinutes(t.start);
         const e = parseMinutes(t.end);
@@ -1165,79 +1287,139 @@ async function renderProgressView() {
         if (t.isCompleted) categoryStats[cat].done++;
     });
 
+    // Streak (consecutive days from Today backwards with > 0% completion)
+    let streak = 0;
+    for (let i = dayPcts.length - 1; i >= 0; i--) {
+        if (dayPcts[i] > 0) streak++;
+        else break;
+    }
+
+    // Best Day in 7-day window
+    let bestIdx = 0;
+    dayPcts.forEach((p, idx) => {
+        if (p >= dayPcts[bestIdx]) bestIdx = idx;
+    });
+    const bestDay = days[bestIdx];
+    const bestPct = dayPcts[bestIdx] || 0;
+
+    // Hero & Mini Cards
     document.getElementById("statCompletionPct").textContent = `${pct}%`;
     document.getElementById("statCompletionBar").style.width = `${pct}%`;
-    document.getElementById("statTasksCount").textContent = `${completed} / ${total}`;
+    document.getElementById("statTasksCount").textContent = `${completed} / ${total} tasks done`;
+    document.getElementById("progHeroBadge").textContent = selectedDay.isToday
+        ? "Today"
+        : `${selectedDay.label}, ${selectedDay.dayNum}`;
 
     const hrs = Math.floor(totalMinutes / 60);
     const mins = totalMinutes % 60;
     document.getElementById("statPlannedTime").textContent = hrs > 0
         ? (mins > 0 ? `${hrs}h ${mins}m` : `${hrs}h`)
         : `${mins}m`;
+    document.getElementById("statStreakVal").textContent = `${streak}d`;
+    document.getElementById("statBestDayShort").textContent = bestPct > 0 ? `${bestDay.label} • ${bestPct}%` : "—";
 
-    // Category Breakdown
-    const catContainer = document.getElementById("categoryBreakdown");
-    catContainer.innerHTML = "";
-    const catEntries = Object.entries(categoryStats);
-    if (catEntries.length === 0) {
-        catContainer.innerHTML = `<p class="empty-state">No tasks planned today</p>`;
-    } else {
-        catEntries.forEach(([cat, st]) => {
-            const catPct = Math.round((st.done * 100) / st.total);
-            const row = document.createElement("div");
-            row.className = "person-row";
-            row.innerHTML = `
-                <div>
-                    <div class="person-name">${escapeHtml(cat)}</div>
-                    <div class="person-sub">${st.done} of ${st.total} completed</div>
-                </div>
-                <span class="count-pill">${catPct}%</span>
-            `;
-            catContainer.appendChild(row);
-        });
-    }
+    const remainPct = total > 0 ? Math.max(0, 100 - pct) : 0;
+    document.getElementById("statRemainPct").textContent = `${remainPct}%`;
+    document.getElementById("statCompletedMiniPct").textContent = `${pct}%`;
+    document.getElementById("statHabitsPct").textContent = `${getHabitPctForDate(selectedDay.date)}%`;
 
-    // 7-Day Consistency
+    // Weekly Bar Chart + Avg Badge
+    const weeklyAvg = Math.round(dayPcts.reduce((a, b) => a + b, 0) / dayPcts.length);
+    const avgBadge = document.getElementById("progWeeklyAvgBadge");
+    if (avgBadge) avgBadge.textContent = `Avg: ${weeklyAvg}%`;
+
     const weeklyBars = document.getElementById("weeklyBars");
     weeklyBars.innerHTML = "";
-    const days = [];
-    for (let i = 6; i >= 0; i--) {
-        const d = new Date();
-        d.setDate(d.getDate() - i);
-        days.push({
-            key: dateToKey(d),
-            label: d.toLocaleDateString(undefined, { weekday: "short" })
-        });
-    }
-
-    let dayPcts = days.map((day, idx) => (idx === 6 ? pct : 0));
-    if (isDemoMode) {
-        dayPcts = [80, 65, 90, 50, 75, 85, pct];
-    } else if (currentUser) {
-        const snaps = await Promise.all(
-            days.slice(0, 6).map(day => getDoc(doc(db, "users", currentUser.uid, "routine", day.key)).catch(() => null))
-        );
-        snaps.forEach((snap, idx) => {
-            if (snap && snap.exists()) {
-                const list = snap.data()?.routine || [];
-                const doneCount = list.filter(x => x && x.isCompleted).length;
-                dayPcts[idx] = list.length > 0 ? Math.round((doneCount * 100) / list.length) : 0;
-            }
-        });
-    }
-
     days.forEach((day, idx) => {
         const p = dayPcts[idx];
         const col = document.createElement("div");
         col.className = "week-col";
         col.innerHTML = `
+            <span class="week-pct-tag">${p}%</span>
             <div class="week-bar-track" title="${day.label}: ${p}%">
-                <div class="week-bar-fill" style="height: ${Math.max(4, p)}%;"></div>
+                <div class="week-bar-fill${day.key === selectedDay.key ? " is-selected" : ""}" style="height: ${Math.max(4, p)}%;"></div>
             </div>
             <span class="week-day-label">${escapeHtml(day.label)}</span>
         `;
         weeklyBars.appendChild(col);
     });
+
+    // Task Type Progress Donut + Category Bars
+    const donutArc = document.getElementById("progDonutArc");
+    const donutPct = document.getElementById("progDonutPct");
+    if (donutArc && donutPct) {
+        const circ = 2 * Math.PI * 48;
+        donutArc.style.strokeDasharray = `${circ}`;
+        donutArc.style.strokeDashoffset = `${circ * (1 - pct / 100)}`;
+        donutPct.textContent = `${pct}%`;
+    }
+
+    const catEntries = Object.entries(categoryStats);
+    const catCountBadge = document.getElementById("progCatCountBadge");
+    if (catCountBadge) catCountBadge.textContent = `${catEntries.length} ${catEntries.length === 1 ? "type" : "types"}`;
+
+    const catContainer = document.getElementById("categoryBreakdown");
+    catContainer.innerHTML = "";
+    if (catEntries.length === 0) {
+        catContainer.innerHTML = `<p class="empty-state">No tasks planned for this day</p>`;
+    } else {
+        catEntries.forEach(([cat, st]) => {
+            const catPct = Math.round((st.done * 100) / st.total);
+            const row = document.createElement("div");
+            row.className = "cat-progress-row";
+            row.innerHTML = `
+                <div class="cat-progress-top">
+                    <strong>${escapeHtml(cat)}</strong>
+                    <span>${st.done}/${st.total} (${catPct}%)</span>
+                </div>
+                <div class="cat-progress-track">
+                    <div class="cat-progress-fill" style="width: ${catPct}%;"></div>
+                </div>
+            `;
+            catContainer.appendChild(row);
+        });
+    }
+
+    // 7-Day Sleep & Mood Trend Chart + Selected Day Wellness Tiles
+    const wellnessChart = document.getElementById("progWellnessWeekChart");
+    if (wellnessChart) {
+        wellnessChart.innerHTML = "";
+        days.forEach((day) => {
+            const w = wellnessByKey[day.key];
+            const totMins = Number(w?.totalSleepMinutes) || 0;
+            const sleepHrs = (totMins / 60).toFixed(1).replace(/\.0$/, "");
+            const barPct = Math.min(100, Math.round((totMins / 600) * 100));
+            const col = document.createElement("div");
+            col.className = `ww-col${day.key === selectedDay.key ? " is-selected" : ""}`;
+            col.innerHTML = `
+                <span class="ww-hours">${totMins > 0 ? `${sleepHrs}h` : "—"}</span>
+                <div class="ww-bar-wrap" title="${day.label}: ${totMins > 0 ? `${sleepHrs}h sleep` : "No log"}">
+                    <div class="ww-bar" style="height: ${Math.max(4, barPct)}%;"></div>
+                </div>
+                <span class="ww-mood">${w?.mood ? getMoodEmojiShort(w.mood) : "•"}</span>
+                <span class="ww-day">${escapeHtml(day.label)}</span>
+            `;
+            wellnessChart.appendChild(col);
+        });
+    }
+
+    updateProgressSleepMoodPreview(wellnessByKey[selectedDay.key] || null);
+
+    // Top Performer / Best Day Card
+    const bestTitle = document.getElementById("progBestDayTitle");
+    const bestSub = document.getElementById("progBestDaySubtitle");
+    const bestChip = document.getElementById("progBestDayChip");
+    if (bestTitle && bestSub && bestChip) {
+        if (bestPct > 0) {
+            bestTitle.textContent = `Best Day: ${bestDay.label}, ${bestDay.dayNum}`;
+            bestSub.textContent = `${bestPct}% routine completion — your highest consistency in the last 7 days.`;
+            bestChip.textContent = `${bestPct}% Peak`;
+        } else {
+            bestTitle.textContent = "Best Day: —";
+            bestSub.textContent = "Complete tasks to build your 7-day peak.";
+            bestChip.textContent = "Top Day";
+        }
+    }
 }
 
 // ── Profile Settings ───────────────────────────────────────────────────────
