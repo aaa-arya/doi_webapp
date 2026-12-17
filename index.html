@@ -687,7 +687,34 @@
                         <span class="count-pill">Open Tracker →</span>
                     </div>
 
-                    <div id="progWellnessWeekChart" class="wellness-week-chart"></div>
+                    <div class="wellness-charts-grid">
+                        <div class="wellness-chart-box">
+                            <div class="wc-head">
+                                <strong>Day &amp; Night Sleep</strong>
+                                <div class="wc-legend">
+                                    <span><i class="leg-dot night"></i>Night</span>
+                                    <span><i class="leg-dot day"></i>Day</span>
+                                </div>
+                            </div>
+                            <div id="progSleepChart" class="wc-bars"></div>
+                        </div>
+
+                        <div class="wellness-chart-box">
+                            <div class="wc-head">
+                                <strong>Mood (7 Days)</strong>
+                                <span id="progMoodAvgBadge" class="wc-sub">Trend</span>
+                            </div>
+                            <div id="progMoodChart" class="wc-bars"></div>
+                        </div>
+
+                        <div class="wellness-chart-box">
+                            <div class="wc-head">
+                                <strong>Energy Level</strong>
+                                <span id="progEnergyAvgBadge" class="wc-sub">Avg: —</span>
+                            </div>
+                            <div id="progEnergyChart" class="wc-bars"></div>
+                        </div>
+                    </div>
 
                     <div class="wellness-preview-grid">
                         <div class="wellness-tile">

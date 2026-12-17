@@ -1154,6 +1154,99 @@ function getMoodEmojiShort(mood) {
     return "•";
 }
 
+function getMoodScore(mood) {
+    const m = String(mood || "").toLowerCase();
+    if (!m) return 0;
+    if (m.includes("great") || m.includes("happy") || m.includes("amazing")) return 5;
+    if (m.includes("focus") || m.includes("good") || m.includes("calm")) return 4;
+    if (m.includes("ok") || m.includes("neutral")) return 3;
+    if (m.includes("tired") || m.includes("low")) return 2;
+    if (m.includes("stress") || m.includes("bad") || m.includes("sad")) return 1;
+    return 3;
+}
+
+function renderIndependentWellnessCharts(days, wellnessByKey, selectedDayKey) {
+    const sleepChart = document.getElementById("progSleepChart");
+    const moodChart = document.getElementById("progMoodChart");
+    const energyChart = document.getElementById("progEnergyChart");
+
+    if (sleepChart) {
+        sleepChart.innerHTML = "";
+        days.forEach((day) => {
+            const w = wellnessByKey[day.key];
+            const nightM = Number(w?.nightSleepMinutes) || 0;
+            const dayM = Number(w?.daySleepMinutes) || 0;
+            const totM = Number(w?.totalSleepMinutes) || (nightM + dayM);
+            const nightPct = Math.min(100, Math.round((nightM / 600) * 100));
+            const dayPct = Math.min(100 - nightPct, Math.round((dayM / 600) * 100));
+            const hrsLabel = totM > 0 ? `${(totM / 60).toFixed(1).replace(/\.0$/, "")}h` : "—";
+            const col = document.createElement("div");
+            col.className = `wc-col${day.key === selectedDayKey ? " is-selected" : ""}`;
+            col.title = `${day.label}: Night ${Math.floor(nightM / 60)}h ${nightM % 60}m, Day ${Math.floor(dayM / 60)}h ${dayM % 60}m`;
+            col.innerHTML = `
+                <span class="wc-val">${hrsLabel}</span>
+                <div class="wc-track">
+                    <div class="wc-seg-day" style="height: ${dayPct}%;"></div>
+                    <div class="wc-seg-night" style="height: ${nightPct}%;"></div>
+                </div>
+                <span class="wc-day">${escapeHtml(day.label)}</span>
+            `;
+            sleepChart.appendChild(col);
+        });
+    }
+
+    if (moodChart) {
+        moodChart.innerHTML = "";
+        days.forEach((day) => {
+            const w = wellnessByKey[day.key];
+            const score = getMoodScore(w?.mood);
+            const pct = score > 0 ? Math.round((score / 5) * 100) : 0;
+            const emoji = w?.mood ? getMoodEmojiShort(w.mood) : "—";
+            const col = document.createElement("div");
+            col.className = `wc-col${day.key === selectedDayKey ? " is-selected" : ""}`;
+            col.title = `${day.label}: ${w?.mood || "No mood logged"}`;
+            col.innerHTML = `
+                <span class="wc-val">${emoji}</span>
+                <div class="wc-track">
+                    <div class="wc-fill-mood" style="height: ${pct}%;"></div>
+                </div>
+                <span class="wc-day">${escapeHtml(day.label)}</span>
+            `;
+            moodChart.appendChild(col);
+        });
+    }
+
+    if (energyChart) {
+        energyChart.innerHTML = "";
+        let energySum = 0;
+        let energyCount = 0;
+        days.forEach((day) => {
+            const w = wellnessByKey[day.key];
+            const energy = Number(w?.energyLevel) || 0;
+            if (energy > 0) {
+                energySum += energy;
+                energyCount++;
+            }
+            const pct = Math.min(100, Math.round((energy / 10) * 100));
+            const col = document.createElement("div");
+            col.className = `wc-col${day.key === selectedDayKey ? " is-selected" : ""}`;
+            col.title = `${day.label}: Energy ${energy > 0 ? `${energy}/10` : "No log"}`;
+            col.innerHTML = `
+                <span class="wc-val">${energy > 0 ? energy : "—"}</span>
+                <div class="wc-track">
+                    <div class="wc-fill-energy" style="height: ${pct}%;"></div>
+                </div>
+                <span class="wc-day">${escapeHtml(day.label)}</span>
+            `;
+            energyChart.appendChild(col);
+        });
+        const energyAvgBadge = document.getElementById("progEnergyAvgBadge");
+        if (energyAvgBadge) {
+            energyAvgBadge.textContent = energyCount > 0 ? `Avg: ${(energySum / energyCount).toFixed(1)}/10` : "Avg: —";
+        }
+    }
+}
+
 function getHabitPctForDate(dateObj) {
     const habits = htState?.habits || [];
     if (habits.length === 0) return 0;
@@ -1380,28 +1473,8 @@ async function renderProgressView() {
         });
     }
 
-    // 7-Day Sleep & Mood Trend Chart + Selected Day Wellness Tiles
-    const wellnessChart = document.getElementById("progWellnessWeekChart");
-    if (wellnessChart) {
-        wellnessChart.innerHTML = "";
-        days.forEach((day) => {
-            const w = wellnessByKey[day.key];
-            const totMins = Number(w?.totalSleepMinutes) || 0;
-            const sleepHrs = (totMins / 60).toFixed(1).replace(/\.0$/, "");
-            const barPct = Math.min(100, Math.round((totMins / 600) * 100));
-            const col = document.createElement("div");
-            col.className = `ww-col${day.key === selectedDay.key ? " is-selected" : ""}`;
-            col.innerHTML = `
-                <span class="ww-hours">${totMins > 0 ? `${sleepHrs}h` : "—"}</span>
-                <div class="ww-bar-wrap" title="${day.label}: ${totMins > 0 ? `${sleepHrs}h sleep` : "No log"}">
-                    <div class="ww-bar" style="height: ${Math.max(4, barPct)}%;"></div>
-                </div>
-                <span class="ww-mood">${w?.mood ? getMoodEmojiShort(w.mood) : "•"}</span>
-                <span class="ww-day">${escapeHtml(day.label)}</span>
-            `;
-            wellnessChart.appendChild(col);
-        });
-    }
+    // 3 Independent Charts: Day & Night Sleep, Mood, Energy Level
+    renderIndependentWellnessCharts(days, wellnessByKey, selectedDay.key);
 
     updateProgressSleepMoodPreview(wellnessByKey[selectedDay.key] || null);
 
